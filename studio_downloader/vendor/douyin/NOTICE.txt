@@ -1,0 +1,5 @@
+The abogus.py helper is derived from the open-source F2/Douyin signing
+implementation by JohnserfSeed and is licensed under the Apache License 2.0.
+
+It is bundled here only to sign Douyin web API requests from the local desktop
+app when yt-dlp is blocked by Douyin's anti-bot response.

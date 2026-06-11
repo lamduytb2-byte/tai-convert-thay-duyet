@@ -1,0 +1,12 @@
+pywebview>=5.3
+playwright>=1.40.0
+yt-dlp>=2026.3.13
+requests>=2.32.0
+beautifulsoup4>=4.12.3
+curl_cffi>=0.11.0
+gmssl>=3.2.2
+faster-whisper>=1.1.1
+deep-translator>=1.11.4
+edge-tts>=7.0.0
+imageio-ffmpeg>=0.6.0
+platformdirs>=4.3.6

@@ -1,0 +1,1 @@
+.tiktok.com	TRUE	/	FALSE	0	sid	cookie

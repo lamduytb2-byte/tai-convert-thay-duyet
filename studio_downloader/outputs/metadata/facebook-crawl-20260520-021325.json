@@ -1,0 +1,53 @@
+{
+  "kind": "profile",
+  "mode": "channel",
+  "platform": "facebook",
+  "url": "https://www.facebook.com/Coitochovuot8386",
+  "limit": 1,
+  "count": 1,
+  "items": [
+    {
+      "kind": "video",
+      "platform": "facebook",
+      "id": "777982288611856",
+      "selection_id": "777982288611856",
+      "title": "57K",
+      "description": null,
+      "uploader": "(20+) Còi To Cho Vượt Reels | Facebook",
+      "uploader_url": "https://www.facebook.com/Coitochovuot8386/reels/",
+      "duration": null,
+      "view_count": null,
+      "like_count": null,
+      "comment_count": null,
+      "repost_count": null,
+      "save_count": null,
+      "timestamp": null,
+      "thumbnail": "https://scontent.fhan14-1.fna.fbcdn.net/v/t15.5256-10/701408966_3195212814011286_7387493826261826642_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=101&ccb=1-7&_nc_sid=d2b52d&_nc_ohc=S4Njaib6z1UQ7kNvwGCet0k&_nc_oc=AdrK2JFbKdWYsO5HXcKs7-jXMKoRcnEbveJGnz-gba8JtLA9eI-hspp-Hh-EDUfj4aZdTvgkO-aHYtTEtHlpB5Or&_nc_zt=23&_nc_ht=scontent.fhan14-1.fna&_nc_gid=8BhDeY7ckYmbg25edogsCQ&_nc_ss=782a8&oh=00_Af40rLX1bzYeLeumhyc3Agv6w3SIzo-7-7PZO0VJLk5vpQ&oe=6A129E30",
+      "webpage_url": "https://www.facebook.com/reel/777982288611856",
+      "download_url": "https://www.facebook.com/reel/777982288611856",
+      "extractor": "facebook-browser-fallback",
+      "availability": null,
+      "age_limit": null
+    }
+  ],
+  "source": {
+    "id": null,
+    "title": null,
+    "uploader": null,
+    "extractor": null,
+    "playlist_count": null,
+    "cookie_fallback": false,
+    "fallback": "platform-api",
+    "extractor_error": null
+  },
+  "debug": {
+    "id": null,
+    "title": null,
+    "extractor": null,
+    "extractor_key": null,
+    "playlist_count": null,
+    "entry_count": null,
+    "requested_download_count": null,
+    "cookie_fallback": false
+  }
+}

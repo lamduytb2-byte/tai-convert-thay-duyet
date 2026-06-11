@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio Downloader</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Studio Downloader">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SD</div>
+          <div>
+            <strong>Studio Downloader</strong>
+            <span>Creator workspace</span>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="Điều hướng">
+          <button class="nav-item active" type="button" data-view="downloader">
+            <span class="nav-icon" aria-hidden="true">D</span>
+            <span data-i18n="navDownloader">Trình tải</span>
+          </button>
+          <button class="nav-item" type="button" data-view="trending">
+            <span class="nav-icon" aria-hidden="true">#</span>
+            <span data-i18n="navTrending">Xu hướng</span>
+          </button>
+          <button class="nav-item" type="button" data-view="dub">
+            <span class="nav-icon" aria-hidden="true">VO</span>
+            <span data-i18n="navDub">Lồng tiếng</span>
+          </button>
+          <button class="nav-item" type="button" data-view="library">
+            <span class="nav-icon" aria-hidden="true">L</span>
+            <span data-i18n="navLibrary">Thư viện</span>
+          </button>
+          <button class="nav-item" type="button" data-view="settings">
+            <span class="nav-icon" aria-hidden="true">S</span>
+            <span data-i18n="navSettings">Cài đặt</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-status">
+          <span id="apiDot" class="status-dot"></span>
+          <span id="apiLabel" data-i18n="apiChecking">Đang kiểm tra API</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p id="viewKicker" class="kicker">Studio Downloader</p>
+            <h1 id="viewTitle" data-i18n="viewDownloaderTitle">Trình tải</h1>
+          </div>
+          <div class="top-actions">
+            <button id="previewBtn" class="ghost-button" type="button" data-i18n="preview">Xem trước</button>
+            <select id="languageSelect" aria-label="Language">
+              <option value="vi">VI</option>
+              <option value="en">EN</option>
+            </select>
+            <button id="themeToggle" class="icon-button" type="button" title="Đổi giao diện" aria-label="Đổi giao diện">
+              <span id="themeIcon" aria-hidden="true">☼</span>
+            </button>
+          </div>
+        </header>
+
+        <section id="view-downloader" class="view active" aria-label="Trình tải">
+          <div class="workspace-grid">
+            <section class="card downloader-card">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow" data-i18n="source">Nguồn</p>
+                  <h2 data-i18n="downloader">Downloader</h2>
+                </div>
+                <span id="platformBadge" class="soft-pill">TikTok</span>
+              </div>
+
+              <div class="field">
+                <label for="urlInput" data-i18n="urlLabel">URL video hoặc profile</label>
+                <textarea id="urlInput" rows="3" placeholder="https://www.tiktok.com/@.../video/..."></textarea>
+              </div>
+
+              <div class="chip-row" id="platformTabs" aria-label="Nền tảng">
+                <button class="chip active" type="button" data-platform="tiktok">TikTok</button>
+                <button class="chip" type="button" data-platform="douyin">Douyin</button>
+                <button class="chip" type="button" data-platform="rednote">Rednote</button>
+                <button class="chip" type="button" data-platform="instagram">Instagram</button>
+                <button class="chip" type="button" data-platform="facebook">Facebook</button>
+                <button class="chip" type="button" data-platform="youtube">YouTube</button>
+              </div>
+
+              <div class="form-grid two">
+                <label>
+                  <span data-i18n="mode">Chế độ</span>
+                  <select id="modeSelect">
+                    <option value="video" data-i18n="modeVideo">Video đơn</option>
+                    <option value="channel" data-i18n="modeChannel">Kênh/Profile</option>
+                    <option value="trend" data-i18n="modeTrend">Xu hướng/Tìm kiếm</option>
+                  </select>
+                </label>
+                <label id="crawlLimitField">
+                  <span data-i18n="crawlLimit">Số video</span>
+                  <input id="crawlLimit" type="number" min="1" max="100" value="24" />
+                </label>
+              </div>
+
+              <div class="toggle-grid">
+                <label class="check">
+                  <input id="useCookie" type="checkbox" />
+                  <span data-i18n="useCookie">Cookie</span>
+                </label>
+                <label class="check">
+                  <input id="showCookiePath" type="checkbox" />
+                  <span data-i18n="showCookiePath">Hiện cookie path</span>
+                </label>
+                <label class="check">
+                  <input id="useDub" type="checkbox" />
+                  <span data-i18n="useDub">Dub sau khi tải</span>
+                </label>
+              </div>
+
+              <div id="inlineCookiePaths" class="cookie-paths" hidden></div>
+
+              <div class="actions">
+                <button id="detectBtn" type="button" data-i18n="detect">Nhận diện</button>
+                <button id="fetchDataBtn" class="primary" type="button" data-i18n="fetchData">Lấy dữ liệu</button>
+              </div>
+            </section>
+
+            <section id="previewTarget" class="card result-card">
+              <div class="result-head">
+                <div>
+                  <p class="eyebrow" data-i18n="preview">Xem trước</p>
+                  <h2 data-i18n="result">Kết quả</h2>
+                </div>
+                <span id="statusPill" class="pill">Idle</span>
+              </div>
+
+              <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="progressBar"></div>
+              </div>
+              <div id="progressText" class="progress-text" data-i18n="ready">Sẵn sàng</div>
+
+              <div id="summary" class="summary"></div>
+
+              <div id="channelToolbar" class="channel-toolbar" hidden>
+                <span id="selectedCount">0</span>
+                <button id="downloadSelectedBtn" class="primary" type="button" data-i18n="downloadSelected">Tải đã chọn</button>
+              </div>
+
+              <div class="result-actions">
+                <button id="downloadBtn" class="primary" type="button" data-i18n="download">Tải video</button>
+                <button id="exportJsonBtn" type="button" data-i18n="exportJson">Xuất JSON</button>
+              </div>
+
+              <details class="raw-block">
+                <summary data-i18n="debug">Debug</summary>
+                <pre id="resultJson">{}</pre>
+              </details>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-trending" class="view" aria-label="Xu hướng">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow" data-i18n="navTrending">Xu hướng</p>
+                <h2 data-i18n="trendTitle">Nguồn nhanh</h2>
+              </div>
+            </div>
+            <div class="quick-grid" id="quickSources"></div>
+          </section>
+        </section>
+
+        <section id="view-dub" class="view" aria-label="Lồng tiếng">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow" data-i18n="navDub">Lồng tiếng</p>
+                <h2 data-i18n="dubStudio">Dub Studio</h2>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="videoPath" data-i18n="videoPath">File video để transcribe/dub</label>
+              <div class="inline-input">
+                <input id="videoPath" placeholder="D:\...\video.mp4" />
+                <button id="chooseVideoBtn" type="button" data-i18n="chooseFile">Chọn file</button>
+              </div>
+            </div>
+
+            <div class="form-grid three">
+              <label>
+                <span data-i18n="sourceLang">Ngôn ngữ gốc</span>
+                <select id="sourceLang">
+                  <option value="" data-i18n="auto">Tự động</option>
+                  <option value="vi">Tiếng Việt</option>
+                  <option value="en">English</option>
+                  <option value="zh">中文</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="targetLang">Ngôn ngữ dub</span>
+                <select id="targetLang">
+                  <option value="vi">Tiếng Việt</option>
+                  <option value="en">English</option>
+                  <option value="zh">中文</option>
+                </select>
+              </label>
+              <label>
+                <span>Whisper</span>
+                <select id="modelSize">
+                  <option value="tiny">tiny</option>
+                  <option value="small">small</option>
+                  <option value="medium">medium</option>
+                  <option value="large-v3">large-v3</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button id="transcribeBtn" type="button" data-i18n="transcribe">Transcribe SRT</button>
+              <button id="dubBtn" class="primary" type="button" data-i18n="dub">Dub video</button>
+              <button id="openOutputBtn" type="button" data-i18n="openOutput">Mở output</button>
+            </div>
+
+            <section class="dub-result-card">
+              <div class="result-head">
+                <div>
+                  <p class="eyebrow" data-i18n="preview">Xem trước</p>
+                  <h2 data-i18n="result">Kết quả</h2>
+                </div>
+                <span id="dubStatusPill" class="pill">Idle</span>
+              </div>
+
+              <div id="dubProgress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="dubProgressBar"></div>
+              </div>
+              <div id="dubProgressText" class="progress-text" data-i18n="ready">Sẵn sàng</div>
+
+              <div id="dubSummary" class="summary"></div>
+
+              <details class="raw-block">
+                <summary data-i18n="debug">Debug</summary>
+                <pre id="dubResultJson">{}</pre>
+              </details>
+            </section>
+          </section>
+        </section>
+
+        <section id="view-library" class="view" aria-label="Thư viện">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow" data-i18n="navLibrary">Thư viện</p>
+                <h2 data-i18n="libraryTitle">Output</h2>
+              </div>
+              <button id="openLibraryOutputBtn" type="button" data-i18n="openOutput">Mở output</button>
+            </div>
+            <div id="outputPath" class="output-path"></div>
+            <div id="libraryList" class="library-list"></div>
+          </section>
+        </section>
+
+        <section id="view-settings" class="view" aria-label="Cài đặt">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow" data-i18n="navSettings">Cài đặt</p>
+                <h2 data-i18n="cookieSettings">Cookie</h2>
+              </div>
+            </div>
+
+            <div class="settings-grid">
+              <label class="check setting-check">
+                <input id="defaultUseCookie" type="checkbox" />
+                <span data-i18n="defaultUseCookie">Mặc định dùng cookie</span>
+              </label>
+              <label class="check setting-check">
+                <input id="defaultShowCookiePath" type="checkbox" />
+                <span data-i18n="showCookiePath">Hiện cookie path</span>
+              </label>
+            </div>
+
+            <div id="settingsCookiePaths" class="cookie-paths"></div>
+
+            <div class="form-grid two">
+              <label>
+                <span data-i18n="cookiePlatform">Nền tảng cookie</span>
+                <select id="cookiePlatform">
+                  <option value="tiktok">TikTok</option>
+                  <option value="douyin">Douyin</option>
+                  <option value="rednote">Rednote</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="youtube">YouTube</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="cookieImportPath">Import path</span>
+                <div class="inline-input">
+                  <input id="cookieImportPath" placeholder="C:\...\cookies.txt" />
+                  <button id="chooseCookieBtn" type="button" data-i18n="chooseFile">Chọn file</button>
+                </div>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="cookieContent" data-i18n="cookieContent">Nội dung cookie</label>
+              <textarea id="cookieContent" rows="5" placeholder="sessionid=... hoặc Netscape cookie format"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="cookieNotes" data-i18n="cookieNotes">Ghi chú cookie</label>
+              <textarea id="cookieNotes" rows="4" placeholder="TikTok: C:\Users\Pc\Desktop\atv\tiktok.txt"></textarea>
+            </div>
+
+            <div class="actions">
+              <button id="loadCookieBtn" type="button" data-i18n="loadCookie">Đọc cookie</button>
+              <button id="saveCookieBtn" type="button" data-i18n="saveCookie">Lưu cookie</button>
+              <button id="importCookieBtn" type="button" data-i18n="importCookie">Import cookie</button>
+              <button id="importExistingCookiesBtn" type="button" data-i18n="importExistingCookies">Import cookie cũ</button>
+              <button id="saveSettingsBtn" class="primary" type="button" data-i18n="saveSettings">Lưu cài đặt</button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

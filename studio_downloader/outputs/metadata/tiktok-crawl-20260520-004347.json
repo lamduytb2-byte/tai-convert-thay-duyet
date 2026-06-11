@@ -1,0 +1,55 @@
+{
+  "kind": "profile",
+  "mode": "channel",
+  "platform": "tiktok",
+  "url": "https://www.tiktok.com/@chaukieumy2000",
+  "limit": 1,
+  "count": 1,
+  "items": [
+    {
+      "kind": "video",
+      "platform": "tiktok",
+      "id": "7641577765405330708",
+      "selection_id": "7641577765405330708",
+      "title": "Tôm sú nướng muối ớt ngọt quá cô chú anh chị mình ơi🤤#chaukieumy2k #m...",
+      "description": "Tôm sú nướng muối ớt ngọt quá cô chú anh chị mình ơi🤤#chaukieumy2k #mientay #68kiengiang #monanmientay #uminhthuongkiengiang ",
+      "uploader": "chaukieumy2000",
+      "uploader_url": "https://www.tiktok.com/@chaukieumy2000",
+      "duration": 215,
+      "view_count": 191700,
+      "like_count": 7633,
+      "comment_count": 72,
+      "repost_count": 1456,
+      "save_count": 642,
+      "timestamp": 1779193476,
+      "thumbnail": "https://p16-common-sign.tiktokcdn.com/tos-alisg-p-0037/okIDqDBevhHFEBVOqFZB4vcAEIU4MTgIggfFRV~tplv-tiktokx-origin.image?dr=14575&x-expires=1779382800&x-signature=DcM%2Bn%2BViq0liLCa%2FwvHmyWV2o4o%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my",
+      "webpage_url": "https://www.tiktok.com/@chaukieumy2000/video/7641577765405330708",
+      "download_url": "https://www.tiktok.com/@chaukieumy2000/video/7641577765405330708",
+      "playlist_index": null,
+      "ie_key": "TikTok",
+      "extractor": null,
+      "availability": null,
+      "age_limit": null
+    }
+  ],
+  "source": {
+    "id": "MS4wLjABAAAAmmAf-egCh02JyfBvLxyQ9VzNF5QfcZst6X3OfCHkKnWVC2xKTuKhYK2si67urMZG",
+    "title": "chaukieumy2000",
+    "uploader": null,
+    "extractor": "tiktok:user",
+    "playlist_count": null,
+    "cookie_fallback": false,
+    "fallback": null,
+    "extractor_error": null
+  },
+  "debug": {
+    "id": "MS4wLjABAAAAmmAf-egCh02JyfBvLxyQ9VzNF5QfcZst6X3OfCHkKnWVC2xKTuKhYK2si67urMZG",
+    "title": "chaukieumy2000",
+    "extractor": "tiktok:user",
+    "extractor_key": "TikTokUser",
+    "playlist_count": null,
+    "entry_count": 1,
+    "requested_download_count": null,
+    "cookie_fallback": false
+  }
+}
